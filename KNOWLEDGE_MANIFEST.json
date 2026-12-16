@@ -1,0 +1,96 @@
+{
+  "knowledge_center": "Babylon Knowledge Center",
+  "identifier": "BKC",
+  "version": "0.1.0",
+  "status": "draft",
+  "phase": "E.04.B",
+  "created_at_utc": "2026-12-16T18:09:59.190291+00:00",
+  "architecture_approval": {
+    "phase": "E.04.A",
+    "status": "approved",
+    "principles": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "K09",
+      "K10"
+    ]
+  },
+  "supported_languages": [
+    "en",
+    "tr"
+  ],
+  "model_agnostic": true,
+  "production_integrated": false,
+  "runtime_injection_enabled": false,
+  "training_enabled": false,
+  "baseline_provenance": {
+    "BIEF_D03_V03_FINAL_BASELINE.json": "adb3804c3ac0f6a07a3ee5caca050f80d390c5535f3f66489d429f8fae9be592",
+    "BIEF_D03_V03_FREEZE_RECORD.md": "3d4fd8e96c39701e9c40a980a544f37459876771bb4af8baca6b9f3a7a8cf71a",
+    "BIEF_D03_V03_FREEZE_SHA256SUMS": "30e395ae59a053f92e3351f8076378e7fa5b97ba9c5fe2173be77d4a5ca5e2c3",
+    "BIEF_D03_PILOT_20_v0.3.json": "59cda37df8ae42ba9665aed91aa0acc34a61a243167f6d4fa89b386d0b6cd1b7"
+  },
+  "directory_structure": {
+    "governance": [],
+    "ontology": [
+      "financial_concepts",
+      "financial_instruments",
+      "financial_metrics",
+      "financial_statements",
+      "temporal_concepts",
+      "analytical_domains"
+    ],
+    "domains": [
+      "accounting",
+      "fundamental_analysis",
+      "technical_analysis",
+      "quantitative_finance",
+      "portfolio_management",
+      "financial_markets",
+      "economics",
+      "document_analysis"
+    ],
+    "intelligence": [
+      "financial_semantics",
+      "intent_classification",
+      "entity_extraction",
+      "temporal_grounding",
+      "instrument_resolution",
+      "contextual_comprehension",
+      "conversation_memory",
+      "multilingual_intelligence",
+      "analytical_decomposition"
+    ],
+    "application": [
+      "sentez_architecture",
+      "agent_capabilities",
+      "metric_ownership",
+      "tool_capabilities",
+      "output_contracts",
+      "routing_policies"
+    ],
+    "skills": [
+      "financial_semantic_analysis",
+      "temporal_interpretation",
+      "context_resolution",
+      "instrument_identification",
+      "query_decomposition",
+      "structured_output"
+    ],
+    "language": [
+      "en",
+      "tr",
+      "bilingual"
+    ],
+    "schemas": [],
+    "validation": [],
+    "manifests": []
+  },
+  "knowledge_entries": 0,
+  "intelligence_skills": 0
+}
