@@ -1,0 +1,68 @@
+{
+  "id": null,
+  "artifact_type": "application_contract",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "title": {
+    "en": null,
+    "tr": null
+  },
+  "description": {
+    "en": null,
+    "tr": null
+  },
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "knowledge_layer": "L3",
+  "scope": {
+    "domains": [
+      null
+    ],
+    "limitations": [
+      null
+    ]
+  },
+  "provenance": [
+    {
+      "source_type": null,
+      "title": null,
+      "locator": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": null,
+      "version": null
+    }
+  ],
+  "validation": {
+    "reviews": [],
+    "checks": []
+  },
+  "usage_policy": {
+    "runtime": false,
+    "training": false,
+    "evaluation": false
+  },
+  "created_at": null,
+  "updated_at": null,
+  "system": null,
+  "contract_kind": null,
+  "source_revision": null,
+  "as_of": null,
+  "bindings": [
+    {
+      "namespace": null,
+      "identifier": null,
+      "source_locator": null,
+      "description": {
+        "en": null,
+        "tr": null
+      }
+    }
+  ],
+  "limitations": []
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bkc.invalid/schemas/0.1.0/language_knowledge.schema.json",
+  "title": "BKSS v0.1.0 — language knowledge",
+  "description": "Complete artifact schema; common metadata is resolved using a local registry. Cross-artifact and substantive checks are separate.",
+  "allOf": [
+    {
+      "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "language_knowledge"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/nonblank"
+              },
+              "language": {
+                "enum": [
+                  "en",
+                  "tr"
+                ]
+              },
+              "role": {
+                "enum": [
+                  "preferred",
+                  "alias",
+                  "abbreviation",
+                  "ambiguous"
+                ]
+              },
+              "concept": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/dependency"
+              },
+              "usage_note": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+              }
+            },
+            "required": [
+              "term",
+              "language",
+              "role",
+              "concept",
+              "usage_note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "distinctions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "terms",
+        "distinctions",
+        "limitations"
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "en"
+            }
+          }
+        },
+        "required": [
+          "languages"
+        ]
+      },
+      "then": {
+        "properties": {
+          "terms": {
+            "contains": {
+              "properties": {
+                "language": {
+                  "const": "en"
+                }
+              },
+              "required": [
+                "language"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "terms": {
+            "items": {
+              "properties": {
+                "language": {
+                  "not": {
+                    "const": "en"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "tr"
+            }
+          }
+        },
+        "required": [
+          "languages"
+        ]
+      },
+      "then": {
+        "properties": {
+          "terms": {
+            "contains": {
+              "properties": {
+                "language": {
+                  "const": "tr"
+                }
+              },
+              "required": [
+                "language"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "terms": {
+            "items": {
+              "properties": {
+                "language": {
+                  "not": {
+                    "const": "tr"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

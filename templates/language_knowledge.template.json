@@ -1,0 +1,82 @@
+{
+  "id": null,
+  "artifact_type": "language_knowledge",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "title": {
+    "en": null,
+    "tr": null
+  },
+  "description": {
+    "en": null,
+    "tr": null
+  },
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "knowledge_layer": "L2",
+  "scope": {
+    "domains": [
+      null
+    ],
+    "limitations": [
+      null
+    ]
+  },
+  "provenance": [
+    {
+      "source_type": null,
+      "title": null,
+      "locator": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": null,
+      "version": null
+    }
+  ],
+  "validation": {
+    "reviews": [],
+    "checks": []
+  },
+  "usage_policy": {
+    "runtime": false,
+    "training": false,
+    "evaluation": false
+  },
+  "created_at": null,
+  "updated_at": null,
+  "terms": [
+    {
+      "term": null,
+      "language": "en",
+      "role": null,
+      "concept": {
+        "id": null,
+        "version": null
+      },
+      "usage_note": {
+        "en": null,
+        "tr": null
+      }
+    },
+    {
+      "term": null,
+      "language": "tr",
+      "role": null,
+      "concept": {
+        "id": null,
+        "version": null
+      },
+      "usage_note": {
+        "en": null,
+        "tr": null
+      }
+    }
+  ],
+  "distinctions": [],
+  "limitations": []
+}

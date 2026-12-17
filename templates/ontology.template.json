@@ -1,0 +1,84 @@
+{
+  "id": null,
+  "artifact_type": "ontology",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "title": {
+    "en": null,
+    "tr": null
+  },
+  "description": {
+    "en": null,
+    "tr": null
+  },
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "knowledge_layer": "L2",
+  "scope": {
+    "domains": [
+      null
+    ],
+    "limitations": [
+      null
+    ]
+  },
+  "provenance": [
+    {
+      "source_type": null,
+      "title": null,
+      "locator": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": null,
+      "version": null
+    }
+  ],
+  "validation": {
+    "reviews": [],
+    "checks": []
+  },
+  "usage_policy": {
+    "runtime": false,
+    "training": false,
+    "evaluation": false
+  },
+  "created_at": null,
+  "updated_at": null,
+  "concept_type": null,
+  "definition": {
+    "en": null,
+    "tr": null
+  },
+  "aliases": {
+    "en": [
+      null
+    ],
+    "tr": [
+      null
+    ]
+  },
+  "relationships": [
+    {
+      "predicate": null,
+      "target": {
+        "id": null,
+        "version": null
+      }
+    }
+  ],
+  "applicability": [],
+  "limitations": [],
+  "measurement": {
+    "dimension": null,
+    "display_unit": null
+  },
+  "methodology": {
+    "en": null,
+    "tr": null
+  }
+}

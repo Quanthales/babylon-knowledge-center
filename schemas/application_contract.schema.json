@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bkc.invalid/schemas/0.1.0/application_contract.schema.json",
+  "title": "BKSS v0.1.0 — application contract",
+  "description": "Complete artifact schema; common metadata is resolved using a local registry. Cross-artifact and substantive checks are separate.",
+  "allOf": [
+    {
+      "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "application_contract"
+        },
+        "system": {
+          "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/nonblank"
+        },
+        "contract_kind": {
+          "enum": [
+            "architecture",
+            "agent_capabilities",
+            "metric_ownership",
+            "tool_capabilities",
+            "output_contract",
+            "routing_policy"
+          ]
+        },
+        "source_revision": {
+          "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/nonblank"
+        },
+        "as_of": {
+          "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/utc_timestamp"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "namespace": {
+                "enum": [
+                  "intent",
+                  "classifier_agent",
+                  "tool_catalog",
+                  "tool",
+                  "metric",
+                  "schema",
+                  "other"
+                ]
+              },
+              "identifier": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/nonblank"
+              },
+              "source_locator": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/nonblank"
+              },
+              "description": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+              }
+            },
+            "required": [
+              "namespace",
+              "identifier",
+              "source_locator",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "contract_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "system",
+        "contract_kind",
+        "source_revision",
+        "as_of",
+        "bindings",
+        "limitations"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

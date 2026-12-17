@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bkc.invalid/schemas/0.1.0/intelligence_skill.schema.json",
+  "title": "BKSS v0.1.0 — intelligence skill",
+  "description": "Complete artifact schema; common metadata is resolved using a local registry. Cross-artifact and substantive checks are separate.",
+  "allOf": [
+    {
+      "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "artifact_type": {
+          "const": "intelligence_skill"
+        },
+        "objective": {
+          "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "procedure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+              },
+              "instruction": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+              }
+            },
+            "required": [
+              "step_id",
+              "instruction"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+              },
+              "condition": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+              },
+              "action": {
+                "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+              },
+              "exceptions": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "rule_id",
+              "condition",
+              "action",
+              "exceptions"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "safeguards": {
+          "type": "array",
+          "items": {
+            "$ref": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json#/$defs/localized_text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "examples_file": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "objective",
+        "triggers",
+        "procedure",
+        "rules",
+        "safeguards",
+        "input_schema",
+        "output_schema"
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "en"
+            }
+          }
+        },
+        "required": [
+          "languages"
+        ]
+      },
+      "then": {
+        "properties": {
+          "objective": {
+            "required": [
+              "en"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "objective": {
+            "not": {
+              "required": [
+                "en"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "tr"
+            }
+          }
+        },
+        "required": [
+          "languages"
+        ]
+      },
+      "then": {
+        "properties": {
+          "objective": {
+            "required": [
+              "tr"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "objective": {
+            "not": {
+              "required": [
+                "tr"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

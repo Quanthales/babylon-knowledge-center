@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bkc.invalid/schemas/0.1.0/common_metadata.schema.json",
+  "title": "BKSS v0.1.0 — common metadata",
+  "description": "Composable metadata envelope. Validate full artifacts with a type-specific schema that closes unevaluated properties. No network resolution required for this schema.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/artifact_id"
+    },
+    "artifact_type": {
+      "enum": [
+        "ontology",
+        "domain_knowledge",
+        "intelligence_policy",
+        "intelligence_skill",
+        "application_contract",
+        "language_knowledge"
+      ]
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "validated",
+        "approved",
+        "deprecated"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/localized_text"
+    },
+    "description": {
+      "$ref": "#/$defs/localized_text"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "en",
+          "tr"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "knowledge_layer": {
+      "enum": [
+        "L2",
+        "L3"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "usage_policy": {
+      "$ref": "#/$defs/usage_policy"
+    },
+    "created_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    }
+  },
+  "required": [
+    "id",
+    "artifact_type",
+    "version",
+    "schema_version",
+    "status",
+    "title",
+    "description",
+    "languages",
+    "knowledge_layer",
+    "scope",
+    "provenance",
+    "dependencies",
+    "validation",
+    "usage_policy",
+    "created_at",
+    "updated_at"
+  ],
+  "$defs": {
+    "nonblank": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|\\+00:00)$"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^BKC\\.[ODISAL]\\.[A-Z][A-Z0-9_]*\\.[A-Z][A-Z0-9_]*$"
+    },
+    "localized_text": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "tr": {
+          "$ref": "#/$defs/nonblank"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonblank"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonblank"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "domains",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "standard",
+            "textbook",
+            "peer_reviewed_research",
+            "domain_expert",
+            "application_source",
+            "application_catalog",
+            "reference_data",
+            "approved_data_source",
+            "approved_policy",
+            "other"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "source_version": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verified_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "notes": {
+          "$ref": "#/$defs/nonblank"
+        }
+      },
+      "required": [
+        "source_type",
+        "title",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/artifact_id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "changes_required",
+            "rejected"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/nonblank"
+        }
+      },
+      "required": [
+        "reviewer",
+        "reviewed_at",
+        "outcome",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "type": "string",
+          "pattern": "^V(0[1-9]|10)$"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_applicable"
+          ]
+        },
+        "checked_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "evidence": {
+          "$ref": "#/$defs/nonblank"
+        }
+      },
+      "required": [
+        "gate",
+        "outcome",
+        "checked_at",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/review"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "reviews",
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    "usage_policy": {
+      "type": "object",
+      "properties": {
+        "runtime": {
+          "type": "boolean"
+        },
+        "training": {
+          "type": "boolean"
+        },
+        "evaluation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "runtime",
+        "training",
+        "evaluation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "ontology"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.O\\."
+          },
+          "knowledge_layer": {
+            "const": "L2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "domain_knowledge"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.D\\."
+          },
+          "knowledge_layer": {
+            "const": "L2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "intelligence_policy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.I\\."
+          },
+          "knowledge_layer": {
+            "const": "L2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "intelligence_skill"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.S\\."
+          },
+          "knowledge_layer": {
+            "const": "L2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "application_contract"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.A\\."
+          },
+          "knowledge_layer": {
+            "const": "L3"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "language_knowledge"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^BKC\\.L\\."
+          },
+          "knowledge_layer": {
+            "const": "L2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "en"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "title": {
+            "required": [
+              "en"
+            ]
+          },
+          "description": {
+            "required": [
+              "en"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "title": {
+            "not": {
+              "required": [
+                "en"
+              ]
+            }
+          },
+          "description": {
+            "not": {
+              "required": [
+                "en"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "languages": {
+            "contains": {
+              "const": "tr"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "title": {
+            "required": [
+              "tr"
+            ]
+          },
+          "description": {
+            "required": [
+              "tr"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "title": {
+            "not": {
+              "required": [
+                "tr"
+              ]
+            }
+          },
+          "description": {
+            "not": {
+              "required": [
+                "tr"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "approved"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "usage_policy": {
+            "properties": {
+              "runtime": {
+                "const": false
+              },
+              "training": {
+                "const": false
+              },
+              "evaluation": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "reviewed",
+              "validated",
+              "approved"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "reviews": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "outcome"
+                  ],
+                  "properties": {
+                    "outcome": {
+                      "const": "accepted"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "validated",
+              "approved"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "checks": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "gate",
+                    "outcome"
+                  ],
+                  "properties": {
+                    "gate": {
+                      "const": "V01"
+                    },
+                    "outcome": {
+                      "const": "pass"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
